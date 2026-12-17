@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>So funktioniert's – Egyptian Arabic Flashcards</title>
+<meta name="description" content="Wie die Egyptian Arabic Flashcards funktionieren: das Karteikasten-Prinzip nach Leitner, sechs Archive von 0 bis 5 und warum wiederholtes Abrufen Vokabeln ins Langzeitgedächtnis bringt.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--fg:#000;--mut:#555;--card:#fff;--line:#000;--soft:#eee;--btn-h-bg:#000;--btn-h-fg:#fff}
+:root[data-theme=dark]{--bg:#1e1f22;--fg:#e4e4e6;--mut:#9b9ca1;--card:#2a2b2f;--line:#6a6c72;--soft:#33343a;--btn-h-bg:#e4e4e6;--btn-h-fg:#1e1f22}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;line-height:1.6}
+.ar{font-family:"Noto Naskh Arabic",serif}
+main{max-width:720px;margin:0 auto;padding:20px 18px 60px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.top a{color:var(--fg)}
+a{color:var(--fg)}
+button,.btn{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:8px;padding:7px 12px;cursor:pointer;text-decoration:none;display:inline-block}
+button:hover,.btn:hover{background:var(--btn-h-bg);color:var(--btn-h-fg)}
+.btn.main{background:var(--btn-h-bg);color:var(--btn-h-fg);font-weight:600;padding:10px 18px}
+.btn.main:hover{opacity:.85}
+header.hero{padding:34px 0 10px;text-align:center}
+.hero .ar{font-size:2.6rem;line-height:1.5;direction:rtl}
+h1{font-size:2rem;line-height:1.2;margin:.2em 0 .4em}
+.lead{font-size:1.15rem;color:var(--mut);max-width:560px;margin:0 auto 22px}
+h2{font-size:1.4rem;margin:46px 0 10px;padding-top:10px;border-top:2px solid var(--line)}
+h3{font-size:1.05rem;margin:22px 0 6px}
+p,li{font-size:1.02rem}
+.mut{color:var(--mut)}
+/* Karteikasten */
+.box{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:22px 0 8px;align-items:end}
+.slot{border:2px solid var(--line);border-top:none;border-radius:0 0 10px 10px;text-align:center;padding:8px 2px 10px;background:var(--card)}
+.slot .stack{display:flex;flex-direction:column-reverse;align-items:center;gap:3px;min-height:92px;justify-content:flex-start;margin-bottom:6px}
+.slot i{display:block;width:70%;height:9px;border:1px solid var(--line);border-radius:2px;background:var(--bg)}
+.slot b{display:block;font-size:1.1rem}
+.slot small{color:var(--mut);font-size:.72rem;line-height:1.2;display:block}
+.slot.done{background:var(--btn-h-bg);color:var(--btn-h-fg)}
+.slot.done small{color:inherit;opacity:.8}
+.slot.done i{border-color:var(--btn-h-fg);background:transparent}
+.arrows{display:flex;justify-content:space-between;font-size:.85rem;color:var(--mut);margin-bottom:6px}
+/* Steps */
+ol.steps{list-style:none;padding:0;margin:18px 0;counter-reset:s}
+ol.steps li{counter-increment:s;position:relative;padding:12px 14px 12px 56px;border:1px solid var(--line);border-radius:12px;margin-bottom:10px;background:var(--card)}
+ol.steps li::before{content:counter(s);position:absolute;left:14px;top:12px;width:30px;height:30px;border-radius:99px;background:var(--btn-h-bg);color:var(--btn-h-fg);display:flex;align-items:center;justify-content:center;font-weight:700}
+/* Demo card */
+.demo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+.face{border:2px solid var(--line);border-radius:14px;padding:18px 12px;text-align:center;background:var(--card);position:relative;min-height:150px;display:flex;flex-direction:column;justify-content:center}
+.face .big{font-size:2.2rem;line-height:1.5;direction:rtl}
+.face .tr{font-weight:600}
+.face .en{font-size:1.4rem;font-weight:600}
+.face .tag{position:absolute;top:8px;left:10px;font-size:.72rem;color:var(--mut)}
+/* Curve */
+figure{margin:20px 0;border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--card)}
+figure svg{width:100%;height:auto;display:block}
+figcaption{font-size:.85rem;color:var(--mut);margin-top:8px}
+.curve-axis{stroke:var(--mut);stroke-width:1}
+.curve-1{fill:none;stroke:var(--mut);stroke-width:2;stroke-dasharray:5 5}
+.curve-2{fill:none;stroke:var(--fg);stroke-width:2.5}
+.lbl{fill:var(--mut);font-size:12px;font-family:inherit}
+.rep{fill:var(--fg)}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:.95rem}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--soft)}
+kbd{border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:0 6px;font-size:.9em;font-family:inherit}
+.cta{text-align:center;margin:48px 0 10px}
+footer{margin-top:40px;font-size:.85rem;color:var(--mut);text-align:center}
+@media (max-width:520px){.box{gap:4px}.slot small{font-size:.62rem}.demo{grid-template-columns:1fr}h1{font-size:1.6rem}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><main>
+
+<div class="top"><a href="./">← Zur App</a><button id="theme" aria-label="Dunkelmodus umschalten">Dark</button></div>
+
+<header class="hero">
+<div class="ar" lang="ar">أهلاً وسهلاً</div>
+<h1>Vokabeln lernen mit dem Karteikasten</h1>
+<p class="lead">Die Egyptian Arabic Flashcards bringen dir über 200 Wörter und Sätze des ägyptischen Arabisch bei. Dahinter steckt ein bewährtes Prinzip: der Karteikasten. Hier erfährst du, wie er funktioniert und warum Wiederholen die Wörter dauerhaft in deinem Gedächtnis verankert.</p>
+<a class="btn main" href="./">App öffnen</a>
+</header>
+
+<h2>Die Idee in einem Satz</h2>
+<p>Jede Vokabel wandert durch sechs Fächer, von <b>Archiv 0</b> bis <b>Archiv 5</b>. Weißt du ein Wort, rückt es ein Fach weiter. Weißt du es nicht, rutscht es ein Fach zurück. Was du sicher kannst, verschwindet so aus dem Weg, und deine Zeit fließt in die Wörter, die noch nicht sitzen.</p>
+
+<div class="arrows"><span>✗ falsch: ein Fach zurück</span><span>✓ richtig: ein Fach weiter</span></div>
+<div class="box" aria-label="Schematischer Karteikasten mit sechs Fächern">
+<div class="slot"><div class="stack"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><b>0</b><small>neu</small></div>
+<div class="slot"><div class="stack"><i></i><i></i><i></i><i></i><i></i></div><b>1</b><small>gesehen</small></div>
+<div class="slot"><div class="stack"><i></i><i></i><i></i><i></i></div><b>2</b><small>wird vertraut</small></div>
+<div class="slot"><div class="stack"><i></i><i></i><i></i></div><b>3</b><small>meistens richtig</small></div>
+<div class="slot"><div class="stack"><i></i><i></i></div><b>4</b><small>fast sicher</small></div>
+<div class="slot done"><div class="stack"><i></i><i></i><i></i></div><b>5 ✓</b><small>gelernt</small></div>
+</div>
+<p class="mut" style="font-size:.85rem">Am Anfang liegen alle Karten in Fach 0. Mit jeder Übungsrunde wandern sie nach rechts.</p>
+
+<h2>Woher das Prinzip kommt</h2>
+<p>Der Karteikasten geht auf den Wissenschaftsjournalisten <b>Sebastian Leitner</b> zurück, der ihn 1972 in seinem Buch <i>„So lernt man lernen“</i> beschrieb. Seine Beobachtung: Wer alle Vokabeln immer wieder gleich oft durchgeht, verschwendet viel Zeit mit Wörtern, die er längst kann. Besser ist es, die Wiederholung danach zu richten, wie gut man ein Wort schon beherrscht.</p>
+<p>Im klassischen Leitner-System fällt eine falsch beantwortete Karte ganz zurück an den Anfang. Diese App ist etwas freundlicher: Ein Fehler kostet nur <b>ein</b> Fach. So wirft dich ein einzelner Aussetzer nicht komplett zurück, und trotzdem muss ein Wort mehrmals richtig sein, bevor es als gelernt gilt.</p>
+
+<h2>Warum Wiederholen ins Langzeitgedächtnis führt</h2>
+<h3>Das Vergessen ist vorhersehbar</h3>
+<p>Schon in den 1880er-Jahren untersuchte der Psychologe <b>Hermann Ebbinghaus</b>, wie schnell wir Gelerntes wieder vergessen. Das Ergebnis ist als <b>Vergessenskurve</b> bekannt: Kurz nach dem Lernen geht sehr viel verloren, danach flacht der Verlust ab. Ein neues Wort, das du einmal gesehen hast, ist oft schon nach einem Tag wieder weg.</p>
+
+<figure>
+<svg viewBox="0 0 600 260" role="img" aria-label="Diagramm: Ohne Wiederholung fällt die Erinnerung schnell ab. Mit Wiederholungen steigt sie jedes Mal wieder an und fällt danach langsamer.">
+<line class="curve-axis" x1="50" y1="20" x2="50" y2="220"/><line class="curve-axis" x1="50" y1="220" x2="580" y2="220"/>
+<text class="lbl" x="8" y="28">100 %</text><text class="lbl" x="22" y="224">0</text>
+<text class="lbl" x="520" y="245">Zeit →</text>
+<text class="lbl" x="56" y="245">Lernen</text>
+<path class="curve-1" d="M50,30 C80,140 120,180 200,195 S420,208 580,210"/>
+<path class="curve-2" d="M50,30 C65,80 85,100 110,108 L110,30 C135,70 165,88 200,94 L200,30 C245,55 290,68 340,72 L340,30 C410,45 490,52 580,55"/>
+<circle class="rep" cx="110" cy="30" r="4"/><circle class="rep" cx="200" cy="30" r="4"/><circle class="rep" cx="340" cy="30" r="4"/>
+<text class="lbl" x="112" y="18">1. Wdh.</text><text class="lbl" x="202" y="18">2. Wdh.</text><text class="lbl" x="342" y="18">3. Wdh.</text>
+<text class="lbl" x="440" y="200">ohne Wiederholung</text><text class="lbl" x="440" y="74">mit Wiederholung</text>
+</svg>
+<figcaption>Schematische Darstellung, keine Messwerte: Jede Wiederholung frischt die Erinnerung auf, und danach wird langsamer vergessen.</figcaption>
+</figure>
+
+<h3>Jede Wiederholung macht die Spur stabiler</h3>
+<p>Die gute Nachricht steckt ebenfalls in der Kurve: Jedes Mal, wenn du ein Wort wiederholst, wird es danach <b>langsamer</b> vergessen. Nach einigen Wiederholungen ist es nicht mehr nur kurz im Arbeitsgedächtnis, sondern im <b>Langzeitgedächtnis</b> gespeichert, und du kannst es auch nach Wochen noch abrufen.</p>
+<p>Zwei Effekte aus der Lernforschung erklären, warum das mit Karteikarten besonders gut klappt:</p>
+<ul>
+<li><b>Abrufen statt nur Ansehen</b> (Testing-Effekt): Wenn du dich aktiv an die Bedeutung erinnern musst, bevor du die Karte umdrehst, festigt das die Erinnerung stärker als bloßes Nachlesen. Deshalb zeigt die App erst die eine Seite und lässt dich raten.</li>
+<li><b>Verteilt statt am Stück</b> (Spacing-Effekt): Mehrere kurze Übungsrunden an verschiedenen Tagen wirken besser als eine lange Sitzung. Pausen zwischen den Wiederholungen sind also kein Verlust, sondern Teil des Lernens.</li>
+</ul>
+<p>Der Karteikasten verbindet beides: Du rufst jedes Wort aktiv ab, und weil sichere Wörter in höhere Fächer wandern, siehst du sie mit der Zeit seltener, also in immer größeren Abständen. Ein Wort, das es bis <b>Archiv 5</b> geschafft hat, hast du mindestens fünfmal öfter richtig als falsch gewusst. Das ist ein gutes Zeichen, dass es im Langzeitgedächtnis angekommen ist.</p>
+
+<h2>So benutzt du die App</h2>
+<div class="demo" aria-label="Beispielkarte, Vorder- und Rückseite">
+<div class="face"><span class="tag">Vorderseite</span><div class="big ar" lang="ar">صباح الخير</div><div class="tr">Sabaah el-khair</div></div>
+<div class="face"><span class="tag">Rückseite</span><div class="en">Good morning</div></div>
+</div>
+<ol class="steps">
+<li><b>Stapel wählen.</b> Lerne alle Wörter, eine Lektion (Unit 1 bis 8 und Alphabet) oder ein Thema wie Zahlen, Familie oder Café.</li>
+<li><b>Erinnern, dann umdrehen.</b> Sieh dir die Vorderseite an, überlege dir die Bedeutung und tippe erst dann auf die Karte. Mit „English first“ übst du die andere Richtung.</li>
+<li><b>Ehrlich bewerten.</b> Klicke auf <b>✓ Right</b>, wenn du es wusstest, und auf <b>✗ Wrong</b>, wenn nicht. Die Karte wandert ein Fach weiter oder zurück.</li>
+<li><b>Fächer gezielt üben.</b> „Learning“ zeigt alle Wörter, die noch nicht in Archiv 5 sind. Über die Archiv-Knöpfe kannst du auch nur ein bestimmtes Fach üben.</li>
+<li><b>Wiederkommen.</b> Dein Fortschritt bleibt in deinem Browser gespeichert. Komm am nächsten Tag wieder und mach dort weiter.</li>
+</ol>
+
+<h3>Tastatur</h3>
+<table>
+<tr><th>Taste</th><th>Aktion</th></tr>
+<tr><td><kbd>Leertaste</kbd></td><td>Karte umdrehen</td></tr>
+<tr><td><kbd>↑</kbd></td><td>Richtig</td></tr>
+<tr><td><kbd>↓</kbd></td><td>Falsch</td></tr>
+<tr><td><kbd>←</kbd> <kbd>→</kbd></td><td>Vorherige / nächste Karte</td></tr>
+</table>
+
+<h2>Tipps für einen guten Lernrhythmus</h2>
+<ul>
+<li><b>Lieber täglich 10 Minuten</b> als einmal pro Woche eine Stunde.</li>
+<li><b>Niedrige Fächer öfter üben.</b> Archiv 0 bis 2 am besten jeden Tag, Archiv 3 und 4 alle paar Tage.</li>
+<li><b>Nicht schummeln.</b> Ein „Right“, obwohl du gezögert hast, schiebt das Wort zu früh nach oben. Ein ehrliches „Wrong“ hilft dir mehr.</li>
+<li><b>Laut aussprechen.</b> Sag die Umschrift laut mit, das verankert das Wort zusätzlich über das Hören.</li>
+<li><b>Ab und zu Archiv 5 prüfen.</b> Auch gelernte Wörter freuen sich über eine gelegentliche Wiederholung.</li>
+</ul>
+
+<h2>Gut zu wissen</h2>
+<ul>
+<li>Die App ist eine einzelne HTML-Datei und funktioniert in jedem modernen Browser, auch auf dem Handy.</li>
+<li>Dein Lernstand wird nur lokal in deinem Browser gespeichert. Es gibt kein Konto, und nichts wird an einen Server geschickt. Auf einem anderen Gerät oder in einem anderen Browser beginnst du daher wieder bei null.</li>
+<li>Mit „Reset progress“ setzt du alle Karten zurück in Archiv 0.</li>
+</ul>
+
+<div class="cta"><a class="btn main" href="./">Jetzt loslernen</a><p class="mut" style="margin-top:10px">Yalla, bi-t-tawfeeq! <span class="ar" lang="ar">يلّا، بالتوفيق!</span> (Los geht's, viel Erfolg!)</p></div>
+
+<footer><a href="https://github.com/mathiaslauter-hub/egyptian-arabic-flashcards">Quellcode auf GitHub</a></footer>
+</main>
+<script>
+const b=document.getElementById('theme');let t='light';
+try{t=localStorage.getItem('arz-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch(e){}
+function apply(){document.documentElement.dataset.theme=t;b.textContent=t==='dark'?'Light':'Dark'}
+b.onclick=()=>{t=t==='dark'?'light':'dark';try{localStorage.setItem('arz-theme',t)}catch(e){}apply()};apply();
+</script>
+</body></html>
