@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How it works – Egyptian Arabic Flashcards</title>
+<meta name="description" content="How Egyptian Arabic Flashcards works: the Leitner flashcard box, six archives from 0 to 5, and why repeated recall moves words into long-term memory.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--fg:#000;--mut:#555;--card:#fff;--line:#000;--soft:#eee;--btn-h-bg:#000;--btn-h-fg:#fff}
+:root[data-theme=dark]{--bg:#1e1f22;--fg:#e4e4e6;--mut:#9b9ca1;--card:#2a2b2f;--line:#6a6c72;--soft:#33343a;--btn-h-bg:#e4e4e6;--btn-h-fg:#1e1f22}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;line-height:1.6}
+.ar{font-family:"Noto Naskh Arabic",serif}
+main{max-width:720px;margin:0 auto;padding:20px 18px 60px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.top a{color:var(--fg)}
+a{color:var(--fg)}
+button,.btn{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:8px;padding:7px 12px;cursor:pointer;text-decoration:none;display:inline-block}
+button:hover,.btn:hover{background:var(--btn-h-bg);color:var(--btn-h-fg)}
+.btn.main{background:var(--btn-h-bg);color:var(--btn-h-fg);font-weight:600;padding:10px 18px}
+.btn.main:hover{opacity:.85}
+header.hero{padding:34px 0 10px;text-align:center}
+.hero .ar{font-size:2.6rem;line-height:1.5;direction:rtl}
+h1{font-size:2rem;line-height:1.2;margin:.2em 0 .4em}
+.lead{font-size:1.15rem;color:var(--mut);max-width:560px;margin:0 auto 22px}
+h2{font-size:1.4rem;margin:46px 0 10px;padding-top:10px;border-top:2px solid var(--line)}
+h3{font-size:1.05rem;margin:22px 0 6px}
+p,li{font-size:1.02rem}
+.mut{color:var(--mut)}
+/* Karteikasten */
+.box{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:22px 0 8px;align-items:end}
+.slot{border:2px solid var(--line);border-top:none;border-radius:0 0 10px 10px;text-align:center;padding:8px 2px 10px;background:var(--card)}
+.slot .stack{display:flex;flex-direction:column-reverse;align-items:center;gap:3px;min-height:92px;justify-content:flex-start;margin-bottom:6px}
+.slot i{display:block;width:70%;height:9px;border:1px solid var(--line);border-radius:2px;background:var(--bg)}
+.slot b{display:block;font-size:1.1rem}
+.slot small{color:var(--mut);font-size:.72rem;line-height:1.2;display:block}
+.slot.done{background:var(--btn-h-bg);color:var(--btn-h-fg)}
+.slot.done small{color:inherit;opacity:.8}
+.slot.done i{border-color:var(--btn-h-fg);background:transparent}
+.arrows{display:flex;justify-content:space-between;font-size:.85rem;color:var(--mut);margin-bottom:6px}
+/* Steps */
+ol.steps{list-style:none;padding:0;margin:18px 0;counter-reset:s}
+ol.steps li{counter-increment:s;position:relative;padding:12px 14px 12px 56px;border:1px solid var(--line);border-radius:12px;margin-bottom:10px;background:var(--card)}
+ol.steps li::before{content:counter(s);position:absolute;left:14px;top:12px;width:30px;height:30px;border-radius:99px;background:var(--btn-h-bg);color:var(--btn-h-fg);display:flex;align-items:center;justify-content:center;font-weight:700}
+/* Demo card */
+.demo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+.face{border:2px solid var(--line);border-radius:14px;padding:18px 12px;text-align:center;background:var(--card);position:relative;min-height:150px;display:flex;flex-direction:column;justify-content:center}
+.face .big{font-size:2.2rem;line-height:1.5;direction:rtl}
+.face .tr{font-weight:600}
+.face .en{font-size:1.4rem;font-weight:600}
+.face .tag{position:absolute;top:8px;left:10px;font-size:.72rem;color:var(--mut)}
+/* Curve */
+figure{margin:20px 0;border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--card)}
+figure svg{width:100%;height:auto;display:block}
+figcaption{font-size:.85rem;color:var(--mut);margin-top:8px}
+.curve-axis{stroke:var(--mut);stroke-width:1}
+.curve-1{fill:none;stroke:var(--mut);stroke-width:2;stroke-dasharray:5 5}
+.curve-2{fill:none;stroke:var(--fg);stroke-width:2.5}
+.lbl{fill:var(--mut);font-size:12px;font-family:inherit}
+.rep{fill:var(--fg)}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:.95rem}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--soft)}
+kbd{border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:0 6px;font-size:.9em;font-family:inherit}
+.cta{text-align:center;margin:48px 0 10px}
+footer{margin-top:40px;font-size:.85rem;color:var(--mut);text-align:center}
+@media (max-width:520px){.box{gap:4px}.slot small{font-size:.62rem}.demo{grid-template-columns:1fr}h1{font-size:1.6rem}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><main>
+<div class="top"><a href="./">← Back to the app</a><span><a href="how-it-works.html" lang="de" style="margin-right:12px">Deutsch</a><button id="theme" aria-label="Toggle dark mode">Dark</button></span></div>
+
+<header class="hero">
+<div class="ar" lang="ar">أهلاً وسهلاً</div>
+<h1>Learning vocabulary with a flashcard box</h1>
+<p class="lead">Egyptian Arabic Flashcards teaches you more than 200 words and phrases of Egyptian Arabic. Behind it is a proven method: the flashcard box. Here you'll find out how it works and why repetition anchors words in your memory for good.</p>
+<a class="btn main" href="./">Open the app</a>
+</header>
+
+<h2>The idea in one sentence</h2>
+<p>Every word travels through six compartments, from <b>archive 0</b> to <b>archive 5</b>. If you know a word, it moves up one compartment. If you don't, it slides back one. What you already know gets out of your way, and your time goes to the words that haven't stuck yet.</p>
+
+<div class="arrows"><span>✗ wrong: back one</span><span>✓ right: up one</span></div>
+<div class="box" aria-label="Diagram of a flashcard box with six compartments">
+<div class="slot"><div class="stack"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><b>0</b><small>new</small></div>
+<div class="slot"><div class="stack"><i></i><i></i><i></i><i></i><i></i></div><b>1</b><small>seen</small></div>
+<div class="slot"><div class="stack"><i></i><i></i><i></i><i></i></div><b>2</b><small>getting familiar</small></div>
+<div class="slot"><div class="stack"><i></i><i></i><i></i></div><b>3</b><small>mostly right</small></div>
+<div class="slot"><div class="stack"><i></i><i></i></div><b>4</b><small>almost there</small></div>
+<div class="slot done"><div class="stack"><i></i><i></i><i></i></div><b>5 ✓</b><small>learned</small></div>
+</div>
+<p class="mut" style="font-size:.85rem">At the start every card sits in compartment 0. With each practice round, cards move to the right.</p>
+
+<h2>Where the method comes from</h2>
+<p>The flashcard box goes back to the science journalist <b>Sebastian Leitner</b>, who described it in 1972 in his book <i>“So lernt man lernen”</i> (How to learn to learn). His observation: if you go through all your words equally often, you waste a lot of time on words you already know. It's better to match how often you review a word to how well you already know it.</p>
+<p>In the classic Leitner system a card you get wrong drops all the way back to the start. This app is a little kinder: a mistake costs only <b>one</b> compartment. A single slip doesn't throw you back to zero, but a word still has to be right several times before it counts as learned.</p>
+
+<h2>Why repetition leads to long-term memory</h2>
+<h3>Forgetting is predictable</h3>
+<p>Back in the 1880s, the psychologist <b>Hermann Ebbinghaus</b> studied how quickly we forget what we've learned. The result is known as the <b>forgetting curve</b>: a lot is lost shortly after learning, and after that the loss levels off. A new word you've seen once is often gone again after a day.</p>
+
+<figure>
+<svg viewBox="0 0 600 260" role="img" aria-label="Chart: without repetition, memory drops quickly. With repetition it rises again each time and then falls more slowly.">
+<line class="curve-axis" x1="50" y1="20" x2="50" y2="220"/><line class="curve-axis" x1="50" y1="220" x2="580" y2="220"/>
+<text class="lbl" x="8" y="28">100 %</text><text class="lbl" x="22" y="224">0</text>
+<text class="lbl" x="520" y="245">Time →</text>
+<text class="lbl" x="56" y="245">Learning</text>
+<path class="curve-1" d="M50,30 C80,140 120,180 200,195 S420,208 580,210"/>
+<path class="curve-2" d="M50,30 C65,80 85,100 110,108 L110,30 C135,70 165,88 200,94 L200,30 C245,55 290,68 340,72 L340,30 C410,45 490,52 580,55"/>
+<circle class="rep" cx="110" cy="30" r="4"/><circle class="rep" cx="200" cy="30" r="4"/><circle class="rep" cx="340" cy="30" r="4"/>
+<text class="lbl" x="112" y="18">1st review</text><text class="lbl" x="202" y="18">2nd review</text><text class="lbl" x="342" y="18">3rd review</text>
+<text class="lbl" x="440" y="200">without review</text><text class="lbl" x="440" y="74">with review</text>
+</svg>
+<figcaption>Schematic illustration, not measured data: each review refreshes the memory, and afterwards it fades more slowly.</figcaption>
+</figure>
+
+<h3>Every repetition makes the trace more stable</h3>
+<p>The good news is in the curve too: every time you review a word, you forget it <b>more slowly</b> afterwards. After a few reviews it's no longer just briefly in your working memory but stored in your <b>long-term memory</b>, and you can still recall it weeks later.</p>
+<p>Two effects from learning research explain why this works especially well with flashcards:</p>
+<ul>
+<li><b>Recalling instead of just looking</b> (the testing effect): having to actively remember the meaning before you flip the card strengthens the memory more than simply rereading it. That's why the app shows you one side first and lets you guess.</li>
+<li><b>Spread out instead of all at once</b> (the spacing effect): several short practice rounds on different days work better than one long session. Breaks between reviews aren't lost time; they're part of learning.</li>
+</ul>
+<p>The flashcard box combines both: you actively recall every word, and because words you know move into higher compartments, you see them less often over time, at ever larger intervals. A word that has made it to <b>archive 5</b> has been answered right at least five times more often than wrong. That's a good sign it has reached your long-term memory.</p>
+
+<h2>How to use the app</h2>
+<div class="demo" aria-label="Example card, front and back">
+<div class="face"><span class="tag">Front</span><div class="big ar" lang="ar">صباح الخير</div><div class="tr">Sabaah el-khair</div></div>
+<div class="face"><span class="tag">Back</span><div class="en">Good morning</div></div>
+</div>
+<ol class="steps">
+<li><b>Pick a deck.</b> Study all words, one unit (Unit 1 to 8 and the alphabet) or a topic such as numbers, family or the café.</li>
+<li><b>Recall, then flip.</b> Look at the front, think of the meaning, and only then tap the card. With “English first” you practise the other direction.</li>
+<li><b>Be honest.</b> Click <b>✓ Right</b> if you knew it and <b>✗ Wrong</b> if you didn't. The card moves up or down one compartment.</li>
+<li><b>Practise specific archives.</b> “Learning” shows every word not yet in archive 5. The archive buttons let you practise just one compartment.</li>
+<li><b>Come back.</b> Your progress is saved in your browser. Come back the next day and carry on where you left off.</li>
+</ol>
+
+<h3>Keyboard</h3>
+<table>
+<tr><th>Key</th><th>Action</th></tr>
+<tr><td><kbd>Space</kbd></td><td>Flip the card</td></tr>
+<tr><td><kbd>↑</kbd></td><td>Right</td></tr>
+<tr><td><kbd>↓</kbd></td><td>Wrong</td></tr>
+<tr><td><kbd>←</kbd> <kbd>→</kbd></td><td>Previous / next card</td></tr>
+</table>
+
+<h2>Tips for a good learning rhythm</h2>
+<ul>
+<li><b>10 minutes a day</b> beats one hour once a week.</li>
+<li><b>Practise low archives more often.</b> Archives 0 to 2 ideally every day, archives 3 and 4 every few days.</li>
+<li><b>Don't cheat.</b> Marking a word “Right” when you hesitated pushes it up too early. An honest “Wrong” helps you more.</li>
+<li><b>Say it out loud.</b> Speaking the transliteration aloud anchors the word through hearing as well.</li>
+<li><b>Check archive 5 now and then.</b> Learned words benefit from an occasional review too.</li>
+</ul>
+
+<h2>Good to know</h2>
+<ul>
+<li>The app is a single HTML file and works in any modern browser, on your phone too.</li>
+<li>Your progress is stored only locally in your browser. There's no account, and nothing is sent to a server. On another device or in another browser you start from zero.</li>
+<li>“Reset progress” puts every card back into archive 0.</li>
+</ul>
+
+<div class="cta"><a class="btn main" href="./">Start learning</a><p class="mut" style="margin-top:10px">Yalla, bi-t-tawfeeq! <span class="ar" lang="ar">يلّا، بالتوفيق!</span> (Let's go, good luck!)</p></div>
+
+<footer><a href="https://github.com/mathiaslauter-hub/egyptian-arabic-flashcards">Source code on GitHub</a></footer>
+</main>
+<script>
+const b=document.getElementById('theme');let t='light';
+try{t=localStorage.getItem('arz-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch(e){}
+function apply(){document.documentElement.dataset.theme=t;b.textContent=t==='dark'?'Light':'Dark'}
+b.onclick=()=>{t=t==='dark'?'light':'dark';try{localStorage.setItem('arz-theme',t)}catch(e){}apply()};apply();
+</script>
+</body></html>

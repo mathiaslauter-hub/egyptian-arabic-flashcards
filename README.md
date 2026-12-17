@@ -16,4 +16,4 @@ It is a single HTML file with no build step and no dependencies (the Arabic font
 
 ## How it works
 
-[`how-it-works.html`](how-it-works.html) explains the method (in German): the Leitner flashcard box, the six archives, and why repeated recall moves words into long-term memory.
+[`how-it-works-en.html`](how-it-works-en.html) (English) and [`how-it-works.html`](how-it-works.html) (German) explain the method: the Leitner flashcard box, the six archives, and why repeated recall moves words into long-term memory.
